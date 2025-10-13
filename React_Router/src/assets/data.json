@@ -1,0 +1,54 @@
+
+{ 
+    "jobs":[
+          {
+            "id": 1,
+            "title": "Software Engineer",
+            "company": "Tech Innovators Inc.",
+            "location": "Pune, Maharashtra",
+            "employmentType": "Full-time",
+            "salary": "₹12,00,000 - ₹15,00,000 per year",
+            "description": "Join our dynamic team to develop cutting-edge software solutions.",
+            "requirements": [
+              "Bachelor's degree in Computer Science or related field",
+              "3+ years of experience in software development",
+              "Proficiency in JavaScript, React, and Node.js"
+            ],
+            "postedDate": "2025-09-15",
+            "applyLink": "https://techinnovators.com/careers/1"
+          },
+          {
+            "id": 2,
+            "title": "Data Analyst",
+            "company": "Data Insights Pvt Ltd",
+            "location": "Mumbai, Maharashtra",
+            "employmentType": "Part-time",
+            "salary": "₹8,00,000 - ₹10,00,000 per year",
+            "description": "Analyze and interpret complex data to help drive business decisions.",
+            "requirements": [
+              "Bachelor's degree in Statistics, Mathematics, or related field",
+              "2+ years of experience in data analysis",
+              "Strong knowledge of SQL and data visualization tools"
+            ],
+            "postedDate": "2025-09-20",
+            "applyLink": "https://datainsights.com/careers/2"
+          },
+          {
+            "id": 3,
+            "title": "UI/UX Designer",
+            "company": "Creative Solutions Ltd.",
+            "location": "Nashik, Maharashtra",
+            "employmentType": "Contract",
+            "salary": "₹6,00,000 - ₹8,00,000 per year",
+            "description": "Design intuitive and user-friendly interfaces for web and mobile applications.",
+            "requirements": [
+              "Bachelor's degree in Design or related field",
+              "3+ years of experience in UI/UX design",
+              "Proficiency in design tools like Figma, Sketch, or Adobe XD"
+            ],
+            "postedDate": "2025-09-25",
+            "applyLink": "https://creativesolutions.com/careers/3"
+          }
+        ]
+}
+

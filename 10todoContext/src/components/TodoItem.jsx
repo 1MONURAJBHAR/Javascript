@@ -1,11 +1,11 @@
 import React, { useState} from 'react'
 import { useTodo } from '../contexts';
 
-function TodoItem({ todo }) {
+function TodoItem({ todo }) {  //Importing todo in destructured form {todo}-->"{id, todo, Completed}"
 
     const [isTodoEditable, setisTodoEditable] = useState(false)
     const [todoMsg, setTodoMsg] = useState(todo.todo)
-    const { updateTodo, deleteTodo,toggleComplete} = useTodo();
+    const { updateTodo, deleteTodo, toggleComplete } = useTodo();
 
     const editTodo = () => {
         updateTodo(todo.id, { ...todo, todo: todoMsg });
@@ -28,6 +28,7 @@ function TodoItem({ todo }) {
         checked={todo.completed}
         onChange={toggleCompleted}
       />
+
       <input
         type="text"
         className={`border outline-none w-full bg-transparent rounded-lg ${
@@ -49,7 +50,7 @@ function TodoItem({ todo }) {
         }}
         disabled={todo.completed}
       >
-        {isTodoEditable ? "📁" : "✏️"}
+        {isTodoEditable ? "📁" : "✏️"}   
       </button>
       {/* Delete Todo Button */}
       <button
@@ -63,3 +64,61 @@ function TodoItem({ todo }) {
 }
 
 export default TodoItem;
+
+
+
+
+
+
+
+
+
+
+
+
+/**isTodoEditable? */
+/**In your code, the function that toggles the value of isTodoEditable is not a separate named function, 
+ * but rather an inline function defined inside the onClick handler of the ✏️ / 📁 button:
+Here’s the relevant part:
+
+<button
+  ...
+  onClick={() => {
+    if (todo.completed) return;
+
+    if (isTodoEditable) {
+      editTodo();
+    } else setisTodoEditable((prev) => !prev);
+  }}
+  disabled={todo.completed}
+>
+  {isTodoEditable ? "📁" : "✏️"}   
+</button>
+
+🔍 Breakdown:
+The arrow function passed to onClick runs when you click the button.
+It first checks if the todo is completed (if (todo.completed) return;) — if yes, it stops there.
+Then it checks:
+
+if (isTodoEditable) {
+  editTodo();
+} else setisTodoEditable((prev) => !prev);
+
+
+If isTodoEditable is true, it calls editTodo() (to save the changes).
+If isTodoEditable is false, it calls:
+setisTodoEditable((prev) => !prev);
+
+
+which flips the boolean value — i.e. toggles it.
+
+✅ So, the exact statement responsible for toggling is:
+setisTodoEditable((prev) => !prev);
+
+
+This line changes:
+false → true (entering edit mode)
+true → false (exiting edit mode)
+
+👉 In short:
+setisTodoEditable((prev) => !prev) is the function call that actually toggles the value of isTodoEditable. */

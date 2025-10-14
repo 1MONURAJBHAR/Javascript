@@ -6,7 +6,7 @@ function TodoForm() {
     const { addTodo } = useTodo();
 
     const add = (e) => {
-        e.preventDefault()
+        e.preventDefault()   //Prevents the page reload
 
         if (!todo) return
         

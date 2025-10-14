@@ -4,7 +4,7 @@ import { Todoprovider } from './contexts';
 import { TodoForm,TodoItem } from './components';
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState([]);  //This "todos" takes an array, this array will contain multiple objects of single todo.
 
   const addTodo = (todo) => {
     setTodos((prev) => [{ id: Date.now(), ...todo }, ...prev]);
@@ -43,6 +43,7 @@ function App() {
     );
   };
 
+  //get the Item
   useEffect(() => {
     const todos = JSON.parse(localStorage.getItem("todos"));
 
@@ -51,6 +52,7 @@ function App() {
     }
   }, []);
 
+  //set the Item
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);

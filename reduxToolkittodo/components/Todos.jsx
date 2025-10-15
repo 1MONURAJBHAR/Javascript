@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeTodo, updateTodo } from "../src/features/todo/todoSlice";
 
 function Todos() {
-  const todos = useSelector((state) => state.todos);
+  const todos = useSelector((state) => state.todos);  //Import the todos array from the "state" i.e: from the store of redux 
   const dispatch = useDispatch();
 
   // Tracks which todo is currently being edited
@@ -37,8 +37,8 @@ function Todos() {
               <>
                 <input
                   type="text"
-                  value={editText}
-                  onChange={(e) => setEditText(e.target.value)}
+                  value={editText} // Fill input with existing text
+                  onChange={(e) => setEditText(e.target.value)}   //Add the new text
                   className="text-white px-2 py-1 rounded"
                 />
                 <button
@@ -52,27 +52,25 @@ function Todos() {
               // Normal View Mode
               <>
                 <span className="text-white">{todo.text}</span>
-                  
+
                 <div className="flex gap-2">
-                    {/**Edit a button */}
+                  {/**Edit a button */}
                   <button
                     onClick={() => handleEditClick(todo)}
                     className="text-white bg-blue-500 border-0 py-1 px-4 rounded hover:bg-blue-600"
                   >
                     Edit
                   </button>
-                    
-                    {/*Remove a button */}
+
+                  {/*Remove a button */}
                   <button
                     onClick={() => dispatch(removeTodo(todo.id))}
                     className="text-white bg-red-500 border-0 py-1 px-4 rounded hover:bg-red-600"
                   >
                     Delete
                   </button>
-                  </div>
-                  
-                </>
-                
+                </div>
+              </>
             )}
           </li>
         ))}
@@ -83,6 +81,37 @@ function Todos() {
 
 export default Todos;
 
+
+
+/**What is key in React?
+In React, when you render a list (using .map()),
+React needs a way to uniquely identify each item.
+That’s what the key prop is for.
+
+🧩 Why React needs it
+Imagine you have a list of todos:
+
+[
+  { id: 1, text: "Learn Redux" },
+  { id: 2, text: "Build Todo App" }
+]
+
+
+When React re-renders the list (for example, after adding or deleting a todo),
+it uses the key to figure out which items changed, which stayed, and which are new.
+This makes updates fast and accurate.
+
+✅ Example
+{todos.map((todo) => (
+  <li key={todo.id}>{todo.text}</li>
+))}
+
+
+key={todo.id} → gives each <li> a unique identity.
+When a todo is added, updated, or deleted:
+React compares keys to update only the changed elements.
+This avoids unnecessary re-rendering. */
+////////////////////////////////////////////////////////////////////////////////////
 
 
 /**Step-by-step explanation

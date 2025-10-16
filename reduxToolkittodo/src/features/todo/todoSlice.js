@@ -1,6 +1,6 @@
 import { createSlice, nanoid } from "@reduxjs/toolkit";
 
-const initialState = {
+const initialState = {         //This "initialState" is also known as "state" 
   todos: [{ id: 1, text: "Hello wolrd" }],
 };
 
@@ -8,10 +8,10 @@ export const todoSlice = createSlice({
   name: "todo",
   initialState,
   reducers: {
-    addTodo: (state, action) => {
+    addTodo: (state, action) => {    //Inside state, we get the updated state value in the store.
       const todo = {
         id: nanoid(),
-        text: action.payload,
+        text: action.payload, //payload is an object containg info about --> id, text & etc. (text: action.payload <-- no need to write "action.payload.text" it will automatically extract the text by "text:" field)
       };
       state.todos.push(todo);
     },

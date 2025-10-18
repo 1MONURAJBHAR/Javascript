@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit"
 
 const initialState = {
-    status: false,
-    userData: null,
+    status: false,    // could be true or false
+    userData: null,   // stores the logged-in user's data
 }
 
 const authSlice = createSlice({

@@ -12,6 +12,14 @@ export default store;
 
 
 
+/*Why Use Redux for Auth?
+Because authentication state (logged in / logged out) needs to be shared across your app — for example:
+Navbar showing user info
+Protected routes
+Conditional rendering (like showing “Sign In” vs “Dashboard”)
+Using Redux centralizes this information, so you don’t have to pass props down manually. */
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 /*Importing Dependencies
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './authSlice'

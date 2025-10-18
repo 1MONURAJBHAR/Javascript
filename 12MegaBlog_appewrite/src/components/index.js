@@ -5,5 +5,6 @@ import Logo from "./Logo"
 import LogoutBtn from "./Header/Logoutbtn"
 import Input from "./input";
 import Button from "./Button"
+import RTE from "./RTE"
 
-export { Header, Footer, Container, Logo, LogoutBtn, Input, Button };
+export { Header, Footer, Container, Logo, LogoutBtn, Input, Button, RTE };

@@ -12,6 +12,7 @@ File storage operations — upload, delete, preview image files */
 import conf from "../conf/conf.js";
 import { Client, ID, Databases, Storage, Query } from "appwrite";
 
+
 export class Service {
   client = new Client();
   databases;
@@ -19,10 +20,11 @@ export class Service {
 
   constructor() {
     this.client
-      .setEndpoint(conf.appwriteUrl)
-      .setProject(conf.appwriteProjectId);
-    this.databases = new Databases(this.client);
-    this.bucket = new Storage(this.client);
+      .setEndpoint(conf.appwriteUrl) // Appwrite server URL
+      .setProject(conf.appwriteProjectId); // Project ID
+
+    this.databases = new Databases(this.client); // For database operations
+    this.bucket = new Storage(this.client); // For file storage
   }
 
   /**This connects your app to your Appwrite project using:
@@ -41,7 +43,7 @@ bucket → for file uploads (images, etc.) */
     //A slug is a URL-friendly version of a name or title.
     //It’s used to create clean, readable URLs for blog posts, pages, or items.
     try {
-      return await this.databases.createDocument(
+      return await this.databases.createRow(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug, //<-- url of a document inside database & in inside a collection.
@@ -55,12 +57,13 @@ bucket → for file uploads (images, etc.) */
       );
     } catch (error) {
       console.log("Appwrite service :: createPost :: error", error);
+      return false;
     }
   }
 
   async updatePost(slug, { title, content, featuredImage, status }) {
     try {
-      return await this.databases.updateDocument(
+      return await this.databases.updateRow(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug,
@@ -73,12 +76,13 @@ bucket → for file uploads (images, etc.) */
       );
     } catch (error) {
       console.log("Appwrite service :: updatePost :: error", error);
+      return false;
     }
   }
 
   async deletePost(slug) {
     try {
-      await this.databases.deleteDocument(
+      await this.databases.deleteRow(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug
@@ -92,7 +96,7 @@ bucket → for file uploads (images, etc.) */
 
   async getPost(slug) {
     try {
-      return await this.databases.getDocument(
+      return await this.databases.getRow(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug
@@ -105,11 +109,12 @@ bucket → for file uploads (images, etc.) */
 
   async getPosts(queries = [Query.equal("status", "active")]) {
     try {
-      return await this.databases.listDocuments(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollection,
-        queries
-      );
+      const response = await this.databases.listRows({
+        databaseId: conf.appwriteDatabaseId,
+        tableId: conf.appwriteCollection,
+        queries,
+      });
+      return response.rows; // listRows returns { rows, total, ... }
     } catch (error) {
       console.log("Appwrite service :: getPosts :: error", error);
       return false;
@@ -132,7 +137,7 @@ getPosts() — lists posts (default only “active” ones using Query.equal("st
         file
       );
     } catch (error) {
-      console.log("Appwrite service :: uploadFile :: error", error);
+      console.error("Appwrite service :: uploadFile :: error", error);
       return false;
     }
   }
@@ -142,13 +147,18 @@ getPosts() — lists posts (default only “active” ones using Query.equal("st
       await this.bucket.deleteFile(conf.appwriteBucket, fileId);
       return true;
     } catch (error) {
-      console.log("Appwrite service :: deleteFile :: error", error);
+      console.error("Appwrite service :: deleteFile :: error", error);
       return false;
     }
   }
 
   getFilePreview(fileId) {
-    return this.bucket.getFilePreview(conf.appwriteBucket, fileId);
+    try {
+      return this.bucket.getFilePreview(conf.appwriteBucket, fileId);
+    } catch (error) {
+      console.error("Appwrite service :: getFilePreview :: error", error);
+      return null;
+    }
   }
 }
  

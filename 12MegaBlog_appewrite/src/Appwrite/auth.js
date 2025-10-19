@@ -31,13 +31,14 @@ Think of this as “logging in” your app to Appwrite, so it knows where to sen
 
   async createAccount({ email, password, name }) {
     try {
-      const userAccount = await this.account.create(
-        ID.unique(),
+      const userAccount = await this.account.create({
+        userId: ID.unique(),
         email,
         password,
         name
-      );
-      if (userAccount) {   //userAccount is an object which contains many info about user.
+      });
+      if (userAccount) {
+        //userAccount is an object which contains many info about user.
         // Automatically log in after signup
         return this.login({ email, password });
       } else {
@@ -55,12 +56,16 @@ If something fails, it throws the error.
 
   async login({ email, password }) {
     try {
-      // Depending on your Appwrite version, this might be createEmailPasswordSession
-      return await this.account.createSession(email, password);
+      return await this.account.createEmailPasswordSession({
+        email,
+        password,
+      });
     } catch (error) {
+      console.log("Appwrite service :: login :: error", error);
       throw error;
     }
   }
+
   /**Creates a session for the given email & password.
 A session means: the user is now logged in, and Appwrite gives a secure token to keep them signed in. 
 
@@ -68,12 +73,18 @@ A session means: the user is now logged in, and Appwrite gives a secure token to
 
   async getCurrentUser() {
     try {
-      return await this.account.get();
+      const user = await this.account.get();
+      return user;
     } catch (error) {
-      console.log("Appwrite service :: getCurrentUser :: error", error);
+      if (error.code === 401) {
+        console.log("User not logged in");
+        return null;
+      }
+      console.error("Appwrite service :: getCurrentUser :: error", error);
+      throw error; // rethrow other errors
     }
-    return null;
   }
+
   /**Returns the current user’s details (like name, email, ID, etc.).
 If no one is logged in → returns null */
 

@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import authService from './Appwrite/auth';
 import { login, logout } from "./store/authSlice";
 import { Footer, Header } from './components';
+import { Outlet } from 'react-router-dom';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -50,7 +51,7 @@ dispatch(logout()) resets Redux auth state.
     <div className="min-h-screen flex flex-wrap content-between bg-gray-400">
       <div className="w-full block">
         <Header />
-        <main>Todo: {/** //Todo: <Outlet/> */}</main>
+        <main> <Outlet/> </main>
         <Footer />
       </div>
     </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import appwriteService from "../Appwrite/config"
 import { useNavigate } from 'react-router-dom'
 import { PostCard } from '../components/index'
+import { Container } from "../components/index";
 
 function AllPosts() {
   const [posts, setPosts] = useState([]);

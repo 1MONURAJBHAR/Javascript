@@ -35,7 +35,7 @@ Then creates two objects:
 databases → for handling collections & documents
 bucket → for file uploads (images, etc.) */
 
-  async createPost({ title, content, featuredImage, status, userId }) {
+  async createPost({ title, content, featuredimage, status, userid }) {
     const slug = title
       .toLowerCase()
       .replace(/ /g, "-")
@@ -43,16 +43,16 @@ bucket → for file uploads (images, etc.) */
     //A slug is a URL-friendly version of a name or title.
     //It’s used to create clean, readable URLs for blog posts, pages, or items.
     try {
-      return await this.databases.createRow(
+      return await this.databases.createDocument(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug, //<-- url of a document inside database & in inside a collection.
         {
           title,
           content,
-          featuredImage,
+          featuredimage: featuredimage,
           status,
-          userId,
+          userid: userid,
         }
       );
     } catch (error) {
@@ -61,16 +61,16 @@ bucket → for file uploads (images, etc.) */
     }
   }
 
-  async updatePost(slug, { title, content, featuredImage, status }) {
+  async updatePost(slug, { title, content, featuredimage, status }) {
     try {
-      return await this.databases.updateRow(
+      return await this.databases.updateDocument(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug,
         {
           title,
           content,
-          featuredImage,
+          featuredimage,
           status,
         }
       );
@@ -82,7 +82,7 @@ bucket → for file uploads (images, etc.) */
 
   async deletePost(slug) {
     try {
-      await this.databases.deleteRow(
+      await this.databases.deleteDocument(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug
@@ -96,7 +96,7 @@ bucket → for file uploads (images, etc.) */
 
   async getPost(slug) {
     try {
-      return await this.databases.getRow(
+      return await this.databases.getDocument(
         conf.appwriteDatabaseId,
         conf.appwriteCollection,
         slug
@@ -109,14 +109,13 @@ bucket → for file uploads (images, etc.) */
 
   async getPosts(queries = [Query.equal("status", "active")]) {
     try {
-      const response = await this.databases.listRows({
-        databaseId: conf.appwriteDatabaseId,
-        tableId: conf.appwriteCollection,
-        queries,
-      });
-      return response.rows; // listRows returns { rows, total, ... }
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteCollection,
+        queries
+      );
     } catch (error) {
-      console.log("Appwrite service :: getPosts :: error", error);
+      console.log("Appwrite serive :: getPosts :: error", error);
       return false;
     }
   }

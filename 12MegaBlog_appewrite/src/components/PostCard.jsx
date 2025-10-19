@@ -1,12 +1,18 @@
-import React from "react";
+import React, { useEffect } from "react";
 import appwriteService from "../Appwrite/config";
-import { Link } from "react-router-dom";
+import { Link, useFetcher } from "react-router-dom";
 /**React → for defining the functional component.
 appwriteService → a custom service you’ve written that interacts with the Appwrite backend, such as fetching or previewing files (images).
 Link → from react-router-dom, used to navigate to another route (a specific post page) without reloading the page. */
 
 
-function PostCard({ $id, title, featuredImage }) {
+function PostCard({ $id, title, featuredimage }) {
+
+//   useEffect(() => {       //just for fun!...
+//   console.log(title);
+// },[title])
+ 
+
   /**This component takes three props:
 $id → the unique ID of the post (used for the link).
 title → the title of the post.
@@ -24,7 +30,7 @@ These props are likely coming from a list of posts fetched from Appwrite’s dat
         <div className="w-full justify-center mb-4">
 
           <img
-            src={appwriteService.getFilePreview(featuredImage)}
+            src={appwriteService.getFilePreview(featuredimage)}
             alt={title}
             className="rounded-xl"
           />

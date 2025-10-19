@@ -15,6 +15,9 @@ function Signup() {
   const { register, handleSubmit } = useForm();
 
   const create = async (data) => {
+
+   
+    
     setError("");
     try {
       const userData = await authService.createAccount(data);
@@ -27,7 +30,7 @@ function Signup() {
       setError(error.message);
     }
   };
-
+ console.log(data);
     
   return (
     <div className="flex items-center justify-center">

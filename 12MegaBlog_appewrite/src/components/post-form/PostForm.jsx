@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 export default function PostForm({ post }) {
+  
+  
   const { register, handleSubmit, watch, setValue, control, getValues } =
     useForm({
       defaultValues: {
@@ -29,6 +31,9 @@ export default function PostForm({ post }) {
         appwriteService.deleteFile(post.featuredImage);
       }
 
+      
+      
+
       const dbPost = await appwriteService.updatePost(post.$id, {
         ...data,
         featuredImage: file ? file.$id : undefined,
@@ -42,7 +47,7 @@ export default function PostForm({ post }) {
 
       if (file) {
         const fileId = file.$id;
-        data.featuredImage = fileId;
+        data.featuredimage = fileId;
         const dbPost = await appwriteService.createPost({
           ...data,
           userId: userData.$id,

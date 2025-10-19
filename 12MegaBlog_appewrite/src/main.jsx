@@ -16,7 +16,7 @@ import Post from "./pages/Post";
 
 import AllPosts from "./pages/AllPosts";
 
-console.log(SignUp);
+//console.log(SignUp);
 
 
 const router = createBrowserRouter([

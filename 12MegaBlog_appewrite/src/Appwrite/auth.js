@@ -32,7 +32,7 @@ Think of this as “logging in” your app to Appwrite, so it knows where to sen
   async createAccount({ email, password, name }) {
     try {
       const userAccount = await this.account.create({
-        userId: ID.unique(),
+        userid: ID.unique(),
         email,
         password,
         name
@@ -88,15 +88,19 @@ A session means: the user is now logged in, and Appwrite gives a secure token to
   /**Returns the current user’s details (like name, email, ID, etc.).
 If no one is logged in → returns null */
 
+  
   async logout() {
     try {
-      await this.account.deleteSessions();
+     return await this.account.deleteSessions("current");
     } catch (error) {
       console.log("Appwrite service :: logout :: error", error);
+      throw error;
     }
   }
 }
 //Logs out the user by deleting all active sessions (like clearing cookies or tokens).
+
+
 
 
 const authService = new AuthService();

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import {logout} from '../../store/authSlice'
-import authService from '../../Appwrite/config'
+import { logout } from "../../store/authSlice";
+import authService from '../../Appwrite/auth'
 
 /*React — for creating the component.
 useDispatch — a Redux hook to send actions to the store.
@@ -24,8 +24,7 @@ function LogoutBtn() {
   dispatch() is used to tell Redux when something happens (like logout). */
 
   const logoutHandler = () => {
-    authService
-      .logout()
+    authService.logout()
       .then(() => {
         dispatch(logout());
       })

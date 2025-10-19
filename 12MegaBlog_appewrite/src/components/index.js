@@ -12,7 +12,7 @@ import PostCard from "./PostCard"
 import AuthLayout from "./AuthLayout"
 import PostForm from "./post-form/PostForm"
 import Select from "./Select";
-console.log(Signup);
+//console.log(Signup);
 
 export {
   Header,

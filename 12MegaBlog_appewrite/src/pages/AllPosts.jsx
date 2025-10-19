@@ -1,19 +1,15 @@
-import React, { useState, useEffect } from 'react'
-import appwriteService from "../Appwrite/config"
-import { useNavigate } from 'react-router-dom'
-import { PostCard } from '../components/index'
-import { Container } from "../components/index";
+import React, { useState, useEffect } from "react";
+import { Container, PostCard } from "../components";
+import appwriteService from "../Appwrite/config";
 
 function AllPosts() {
   const [posts, setPosts] = useState([]);
 
-  useEffect(() => {}, []);
-
-  appwriteService.getPosts([]).then((posts) => {
-    if (posts) {
-      setPosts(posts.documents);
-    }
-  });
+  useEffect(() => {
+    appwriteService.getPosts([]).then((res) => {
+      if (res) setPosts(res.documents);
+    });
+  }, []);
 
   return (
     <div className="w-full py-8">

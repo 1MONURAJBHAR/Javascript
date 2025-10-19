@@ -35,7 +35,7 @@ Then creates two objects:
 databases → for handling collections & documents
 bucket → for file uploads (images, etc.) */
 
-  async createPost({ title, content, featuredimage, status, userid }) {
+  async createPost({ title, content, featuredImage, status, userId }) {
     const slug = title
       .toLowerCase()
       .replace(/ /g, "-")
@@ -50,9 +50,9 @@ bucket → for file uploads (images, etc.) */
         {
           title,
           content,
-          featuredimage: featuredimage,
+          featuredImage,
           status,
-          userid: userid,
+          userId,
         }
       );
     } catch (error) {
@@ -61,7 +61,7 @@ bucket → for file uploads (images, etc.) */
     }
   }
 
-  async updatePost(slug, { title, content, featuredimage, status }) {
+  async updatePost(slug, { title, content, featuredImage, status }) {
     try {
       return await this.databases.updateDocument(
         conf.appwriteDatabaseId,
@@ -70,7 +70,7 @@ bucket → for file uploads (images, etc.) */
         {
           title,
           content,
-          featuredimage,
+          featuredImage,
           status,
         }
       );
@@ -133,7 +133,8 @@ getPosts() — lists posts (default only “active” ones using Query.equal("st
       return await this.bucket.createFile(
         conf.appwriteBucket,
         ID.unique(),
-        file
+        file,
+        ["role:all"] // optional: allow public read
       );
     } catch (error) {
       console.error("Appwrite service :: uploadFile :: error", error);
@@ -151,9 +152,12 @@ getPosts() — lists posts (default only “active” ones using Query.equal("st
     }
   }
 
+  // For preview URL
   getFilePreview(fileId) {
     try {
-      return this.bucket.getFilePreview(conf.appwriteBucket, fileId);
+      // Use getFileView to generate a URL that can be rendered in <img>
+      //return this.bucket.getFileView(conf.appwriteBucket, fileId);
+      return this.bucket.getFileView(conf.appwriteBucket, fileId, 400, 300, 80);
     } catch (error) {
       console.error("Appwrite service :: getFilePreview :: error", error);
       return null;

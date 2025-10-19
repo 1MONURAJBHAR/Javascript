@@ -30,7 +30,7 @@ function Signup() {
       setError(error.message);
     }
   };
- console.log(data);
+ //console.log(data);
     
   return (
     <div className="flex items-center justify-center">

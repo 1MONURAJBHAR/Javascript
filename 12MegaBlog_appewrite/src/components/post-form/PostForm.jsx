@@ -1,13 +1,11 @@
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { Button, Input, RTE, Select } from "../index"
-import appwriteService from "../../Appwrite/config"
+import { Button, Input, RTE, Select } from "..";
+import appwriteService from "../../Appwrite/config";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 export default function PostForm({ post }) {
-  
-  
   const { register, handleSubmit, watch, setValue, control, getValues } =
     useForm({
       defaultValues: {
@@ -31,9 +29,6 @@ export default function PostForm({ post }) {
         appwriteService.deleteFile(post.featuredImage);
       }
 
-      
-      
-
       const dbPost = await appwriteService.updatePost(post.$id, {
         ...data,
         featuredImage: file ? file.$id : undefined,
@@ -47,7 +42,7 @@ export default function PostForm({ post }) {
 
       if (file) {
         const fileId = file.$id;
-        data.featuredimage = fileId;
+        data.featuredImage = fileId;
         const dbPost = await appwriteService.createPost({
           ...data,
           userId: userData.$id,
@@ -58,15 +53,15 @@ export default function PostForm({ post }) {
         }
       }
     }
-  }; 
+  };
 
   const slugTransform = useCallback((value) => {
     if (value && typeof value === "string")
       return value
-        .trim() // remove extra spaces from start/end
-        .toLowerCase() // make all letters small
-        .replace(/[^a-zA-Z\d\s]+/g, "-") // replace special symbols with "-"
-        .replace(/\s/g, "-"); // replace spaces with "-"
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-zA-Z\d\s]+/g, "-")
+        .replace(/\s/g, "-");
 
     return "";
   }, []);
@@ -142,8 +137,6 @@ export default function PostForm({ post }) {
     </form>
   );
 }
-
-
 
 /** 
  What This Code Does
@@ -235,7 +228,6 @@ It replaces the old image (if you changed it) → updates the post → takes you
 | `useSelector()`   | Gets logged-in user from Redux                |
 | `navigate()`      | Redirects after saving                        |
 */
-
 
 /**What this code does
 
